@@ -1,55 +1,57 @@
-![Milk Tea Chibi. Kuri as a fictional photograph and a colored-pencil sticker.](docs/banner.jpg)
+![Milk Tea Chibi. A fictional photo and a colored-pencil sticker.](docs/banner.jpg)
 
 # Milk Tea Chibi
 
-[中文](README.md) · [Installable ZIP](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.0.0/milk-tea-chibi-v1.0.0.zip) · [Kuri sample pack](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.0.0/kuri-example-v1.0.0.zip)
+[中文](README.md) · [Skill ZIP v1.1.0](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.1.0/milk-tea-chibi-v1.1.0.zip) · [Kuri sample pack](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.1.0/kuri-example-v1.1.0.zip)
 
-Turn a photo, a group portrait or a character description into a hand-drawn chibi sticker with Codex. Ask for a single portrait or a set of six images. Keep the original expression and front view for the next pose.
+Attach a photo and select **`$milk-tea-chibi`** for six separate illustrations. The set includes a standing front view, a signature pose, a character sheet and three everyday gestures. Text descriptions and group portraits work too.
 
 <p align="center">
-  <img src="examples/01-hello.png" width="31%" alt="A small wave">
-  <img src="examples/02-break.png" width="31%" alt="Hands around a warm cup">
-  <img src="examples/03-listen.png" width="31%" alt="Listening to music">
+  <img src="examples/rider.png" width="31%" alt="A cyclist waving with a helmet under his arm">
+  <img src="skills/milk-tea-chibi/assets/hero.png" width="31%" alt="Kuri turning around in her red headphones">
+  <img src="examples/photographer.png" width="31%" alt="A photographer looking to one side, a finger on the shutter">
 </p>
+
+Version 1.1 starts with a neutral front view. A standing character in a regular top and pants is about three heads tall. Hair to chin, chin to hem, and hem to soles take up roughly **33%, 28%, and 39%** of the visible figure. Each gesture starts from the same front view. Seated poses leave more space around the figure. The subject’s expression, stance and situation guide the next pose. A quiet portrait can keep both feet on the ground. A cyclist meeting a friend might wave with a helmet in hand.
 
 ## Install
 
-Use a Codex environment with image generation and reference-image support. Send this to Codex.
+Use a Codex environment that supports image generation and reference images. Send this line to Codex.
 
 ```text
-Please use $skill-installer to install https://github.com/Candle-Git/milk-tea-chibi/tree/v1.0.0/skills/milk-tea-chibi
+Please use $skill-installer to install https://github.com/Candle-Git/milk-tea-chibi/tree/v1.1.0/skills/milk-tea-chibi
 ```
 
-For manual installation, extract the [skill ZIP](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.0.0/milk-tea-chibi-v1.0.0.zip) into `$CODEX_HOME/skills/`. The default file location is `~/.codex/skills/milk-tea-chibi/SKILL.md`. Move an existing custom copy somewhere safe first. Start a fresh chat. Restart Codex if needed.
+For manual installation, extract the [skill ZIP](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.1.0/milk-tea-chibi-v1.1.0.zip) into `$CODEX_HOME/skills/`. The default entry point is `~/.codex/skills/milk-tea-chibi/SKILL.md`. Back up an older version outside the skills directory before upgrading. Restore custom brushwork and layout samples individually. Keep the new `assets/standing.png` for the three-head proportions.
 
-The built-in image tool does not need a separate key for this skill. Availability, limits and costs depend on your account. Python is only used for optional local checks.
-
-## Draw
-
-Attach a photo you can use or try [Kuri, a fictional example](examples/input.jpg).
+Restart Codex, start a new chat and attach your photo or [Kuri’s fictional portrait](examples/input.jpg). The entire request can be the skill name.
 
 ```text
-Use $milk-tea-chibi to draw a full set from this photo. Keep the natural smile, the way the hair falls and the details of the outfit. Use small, everyday gestures.
+$milk-tea-chibi
 ```
 
-A full set includes a signature full-body sticker, a separate standing front view, a character sheet and three separate everyday poses. The five stickers use square, transparent PNGs. The opaque sheet includes front, side and rear views, expressions, details and a palette. You also get a short character note for your next chat.
+A full set takes multiple generations and may require retries. Availability, time and usage limits depend on your account. The built-in image tool needs no separate API key for this skill.
 
-<p align="center">
-  <img src="skills/milk-tea-chibi/assets/sheet.jpg" width="490" alt="Kuri character sheet with front, side and back views, expression studies and outfit swatches">
-</p>
+## Choose what to draw
 
-For just one image, say “Only the signature pose.” For a [group portrait](examples/friends.png), specify the left-to-right order and the interaction. For a new pose, attach your favorite `hero.png` and `standing.png`, plus the character note if available.
+- With no quantity specified, receive five square transparent PNGs and an opaque portrait sheet. The sheet includes front, side and rear views, three expressions, three details and five color swatches. An additional character note helps you continue later.
+- For a smaller request, say “One signature sticker only”, “Just the character sheet” or “Only the front view and two poses”.
+- Group photos default to one set for the whole group. Ask for “one sticker together” or “a set for each person” to change that.
+
+![Kuri in a new chat, five transparent stickers and one portrait sheet](docs/v11-set.jpg)
+
+[Download the six originals and character note](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.1.0/kuri-example-v1.1.0.zip) · [Barista front view](examples/barista.png) · [Photographer sheet](examples/photographer-sheet.png)
+
+## Return to a favorite character
+
+Attach the character’s own `hero.png` and `standing.png`, plus the optional `character.md`.
 
 ```text
-Use $milk-tea-chibi for one more pose. Keep the expression and rendering from the hero and the body proportions from the front view. Draw both hands around a warm drink, eyes lowered toward the cup. One transparent full-body PNG.
+Use $milk-tea-chibi for one more pose. Keep the expression from the hero and the proportions from the front view. Draw both hands around a warm drink, eyes lowered toward the cup. One transparent full-body PNG.
 ```
 
-## How consistent is it?
+The local checker can verify the six expected files with `uv run skills/milk-tea-chibi/scripts/check_art.py --full-set output`. It can catch a missing sheet or identical pixels. Add `--compare points.json` to check proportions using manually observed landmarks. See [the coordinates for the downloadable sample](docs/kuri-points.json). Check hands, expression, poses and back views visually.
 
-![Two clean chat runs. The hem-to-sole share changed from about 38% to about 33%.](docs/proportions.jpg)
+[Field notes in Chinese](docs/field-notes.md) · [More prompts and checks](docs/recipes.md) · [Usage and credits](USAGE.md)
 
-Two independent chats used the same fictional photo and different revisions of the skill. In the first, the sweater got shorter and the legs grew longer. After adding an explicit proportion check, the second front view was closer to the example. Measurements came from a visual inspection of four points. This is a same-character demonstration. The style references inside the package already depict Kuri. New results will vary.
-
-[Latest test output](docs/trial.jpg) · [Test details in Chinese](docs/field-notes.md) · [Usage and image credits](USAGE.md)
-
-The sample photographs are AI-generated. Use images you have permission to share with your image service. Keep private photos out of public issues and commits.
+The photos and original characters in the examples are AI-generated. Use material you have permission to share with your image service. Keep private photos out of public repositories and issues.

@@ -1,4 +1,4 @@
 interface:
   display_name: "奶茶小人 · Milk Tea Chibi"
-  short_description: "用一张照片画出彩铅小人、正面站姿、三视图角色卡和三张日常动作贴纸"
-  default_prompt: "用 $milk-tea-chibi 根据这张照片画一套奶茶小人，保留本人的神态和穿搭，动作自然一点。"
+  short_description: "一张照片默认画六张，含正面、个性主图、三视图角色卡和三张日常动作贴纸"
+  default_prompt: "用 $milk-tea-chibi 把这张照片画成一套六张奶茶小人，保留本人的神态和穿搭，让动作自然有个性。"

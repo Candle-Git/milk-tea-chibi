@@ -1,87 +1,95 @@
-![奶茶小人 · 从红耳机女孩的虚构照片到彩铅贴纸](docs/banner.jpg)
+![奶茶小人 · 从虚构照片到彩铅贴纸](docs/banner.jpg)
 
 # 奶茶小人 · Milk Tea Chibi
 
-[English](README.en.md) · [下载技能 ZIP](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.0.0/milk-tea-chibi-v1.0.0.zip) · [下载六张示例](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.0.0/kuri-example-v1.0.0.zip) · [看两次新对话实测](docs/field-notes.md)
+[English](README.en.md) · [下载技能 v1.1.0](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.1.0/milk-tea-chibi-v1.1.0.zip) · [下载 Kuri 六张示例](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.1.0/kuri-example-v1.1.0.zip) · [看实测](docs/field-notes.md)
 
-最喜欢的是她刚听见有人喊自己，脚还没放下，眼睛已经笑了。
-
-**奶茶小人**是一款 Codex 绘图技能。给它照片、合照或一段人物描述，可以画一张彩铅贴纸，也可以画一套六张，留着下次接着画。
+**附一张照片，点一下 `$milk-tea-chibi`，默认画一套六张。** 一张正面，一张个性主图，一张三视图角色卡，加三张独立透明动作贴纸。也可以从文字设定或合照开始。
 
 <p align="center">
-  <img src="examples/01-hello.png" width="31%" alt="Kuri 在脸旁轻轻招手">
-  <img src="examples/02-break.png" width="31%" alt="Kuri 低头捧热饮">
-  <img src="examples/03-listen.png" width="31%" alt="Kuri 闭眼听歌">
+  <img src="examples/rider.png" width="31%" alt="刚摘下头盔的骑行者，看见朋友笑着招手">
+  <img src="skills/milk-tea-chibi/assets/hero.png" width="31%" alt="戴红耳机的 Kuri 正回头听人说话">
+  <img src="examples/photographer.png" width="31%" alt="短发摄影师托着相机观察画面外的动静">
 </p>
+
+骑车回来碰见朋友，可以一手提着头盔，一手打招呼。摄影师看向画面外，食指还在快门上。安静的正面照也可以保留平视和浅笑。
+
+**v1.1 默认约三头身。** 普通上衣长裤的站姿，从发顶到下巴、下巴到衣摆、衣摆到鞋底，约占人高的 **33%、28%、39%**。每个动作都从同一张正面图出发。坐下时双腿收起，画面自然多留一些空白。
 
 ## 在 Codex 里开始
 
-需要能生成图片、使用参考图的 Codex 环境。用内置绘图工具时无需为本技能单独配置 API 密钥。次数、费用和功能取决于你的账户。
+需要支持图片生成和参考图的 Codex 环境。整套会生成多张图片，可能需要重画，耗时和用量会比单张多。内置绘图无需为本技能单独配置 API 密钥。
 
-**1. 安装**　把这一行发给 Codex。
-
-```text
-请用 $skill-installer 安装 https://github.com/Candle-Git/milk-tea-chibi/tree/v1.0.0/skills/milk-tea-chibi
-```
-
-**2. 画一套**　在新对话附上照片。还没选好照片，可以用[虚构人物 Kuri 的示例图](examples/input.jpg)试试。
+**1. 安装**　把这句发给 Codex。
 
 ```text
-用 $milk-tea-chibi 根据这张照片画一套奶茶小人。动作自然一点，保留我平时笑起来的样子。
+请用 $skill-installer 安装 https://github.com/Candle-Git/milk-tea-chibi/tree/v1.1.0/skills/milk-tea-chibi
 ```
+
+**2. 开画**　重启 Codex 后开个新对话，附一张有权使用的照片，选择下面的技能。可以先用[虚构人物 Kuri 的照片](examples/input.jpg)。
+
+```text
+$milk-tea-chibi
+```
+
+想少画几张就直接点名。比如「只给我一张主图」「只要角色卡」「把这张合照画成一张双人贴纸」。默认合照按一组出六张，想分开时请说「每人一套」。
 
 <details>
-<summary>手动安装或已有同名技能</summary>
+<summary>手动安装或从旧版升级</summary>
 
-从 [Releases](https://github.com/Candle-Git/milk-tea-chibi/releases/tag/v1.0.0) 下载 `milk-tea-chibi-v1.0.0.zip`。解压后，把里面的 `milk-tea-chibi` 文件夹放在 `$CODEX_HOME/skills/` 下。默认位置是 `~/.codex/skills/`。
+从 [Releases](https://github.com/Candle-Git/milk-tea-chibi/releases/tag/v1.1.0) 下载 `milk-tea-chibi-v1.1.0.zip`，解压后把里面的 `milk-tea-chibi` 文件夹放进 `$CODEX_HOME/skills/`。默认入口是 `~/.codex/skills/milk-tea-chibi/SKILL.md`，避免多套一层目录。
 
-确认路径为 `~/.codex/skills/milk-tea-chibi/SKILL.md`，避免多套一层目录。已有同名版本时，先把自己的文件夹移到技能目录之外保存。新对话里仍找不到技能时，重启 Codex 再试。
+升级前把旧文件夹备份到技能目录之外。有自定义画风时，可以单独恢复原来的笔触和排版示例。保留新版 `assets/standing.png` 才能沿用三头身标尺。不要把私人照片加入公开仓库。重启 Codex 加载新版。
 
 </details>
 
-## 一套能拿到什么
+## 一套里有什么
 
-| 文件 | 用法 |
+![新对话里用虚构照片画出的 Kuri，五张透明贴纸和一张竖版角色卡](docs/v11-set.jpg)
+
+[下载这一套原图和续画小条](https://github.com/Candle-Git/milk-tea-chibi/releases/download/v1.1.0/kuri-example-v1.1.0.zip) · [查看实测比例](docs/field-notes.md)
+
+| 成图 | 画面和用途 |
 | --- | --- |
-| [主图](skills/milk-tea-chibi/assets/hero.png) | 留住回头、微笑、轻轻抬起脚跟的神态 |
-| [独立正面图](skills/milk-tea-chibi/assets/standing.png) | 正面站好，看清脸型、衣长、肩宽和鞋子 |
-| [三视图角色卡](skills/milk-tea-chibi/assets/sheet.jpg) | 正、侧、背面，三种表情，穿搭细节与配色 |
-| [招手](examples/01-hello.png) · [捧杯](examples/02-break.png) · [听歌](examples/03-listen.png) | 三张独立动作图。第三个动作会跟着人物的习惯变 |
-| [续画小条](examples/character.md) | 记录容易画丢的细节，方便换对话 |
+| 正面 | 对齐发型、脸型、肩宽、衣摆和鞋底，作为换动作时的参考 |
+| 主图 | 从原照或你的描述里找一个有辨识度的神态和动作 |
+| 角色卡 | 正面、侧面、背面，三种表情、三个细节和五枚色样 |
+| 三张动作 | 每个动作单独一张，可以自己点名，也可以让 Codex 选三个日常瞬间 |
 
-主图、正面图和三个动作默认各是一张方形透明 PNG。角色卡用不透明纸色。三张动作以日常小动作起步，比如推眼镜、翻书、捧杯。想先看一张，直接说「只画主图」就行。
+正面、主图和三张动作都是方形透明 PNG。角色卡是有纸色的竖图。另附 `character.md`，记下这个人的特征、比例和画过的动作。
+
+<details>
+<summary>再看几个角色</summary>
 
 <p align="center">
-  <img src="skills/milk-tea-chibi/assets/sheet.jpg" width="530" alt="Kuri 的角色卡，含三视图、表情、经典红耳机、毛衣纹理和帆布鞋">
+  <a href="examples/barista.png"><img src="examples/barista.png" width="42%" alt="卷发咖啡师正面站姿"></a>
+  <a href="examples/photographer-sheet.png"><img src="examples/photographer-sheet.png" width="42%" alt="摄影师角色卡，含相机、工装口袋和靴子"></a>
 </p>
 
-## 最喜欢第一张，下一张怎么画
+试着描述服装和表情，再加一句「只要正面」或「只要主图和角色卡」。更多提示词见[用法](docs/recipes.md)。
 
-把最喜欢的**主图**和**正面图**存好。每次换动作都带上这两张。如果还记得她笑起来有酒窝，可以一起附上 `character.md`。
+</details>
+
+## 换个对话，接着画
+
+附上自己最满意的主图和正面图。有续画小条也可以带上。老角色沿用你确认过的身形。
 
 ```text
 用 $milk-tea-chibi 续画同一个人。按主图保留神态，按正面图保留身材和穿搭。只画一张她低头捧着热奶茶的透明贴纸。
 ```
 
-![对照图。原始示例、早期版本用同一照片重画、带主图和正面续画的捧杯动作](docs/comparison.jpg)
+![原始示例、早期版本重画、带主图和正面续画的捧杯动作](docs/comparison.jpg)
 
-这次续画留住了酒窝，杯口多了两缕热气。每次出图仍会有变化。[两次独立实测](docs/field-notes.md)里保留了腿画长的例子，也写了怎么改。
+这次续画留住了酒窝，杯口多了两缕热气。发丝、表情和手势仍可能变化。更多结果见[独立试画记录](docs/field-notes.md)。
 
-## 还能画什么
-
-**双人合照**　「按左右顺序一起画，保留他的卷发眼镜和她的高丸子头。两个人靠在一起笑，画到鞋底。」
+## 合照和名画
 
 <p align="center">
-  <img src="examples/friends-input.jpg" width="33%" alt="AI 虚构的两人在湖边合影">
-  <img src="examples/friends.png" width="43%" alt="同一对朋友的双人透明贴纸">
+  <img src="examples/friends-input.jpg" width="26%" alt="AI 虚构的两人在湖边合影">
+  <img src="examples/friends.png" width="37%" alt="同一对朋友的双人透明贴纸">
+  <img src="examples/vincent.png" width="28%" alt="戴草帽的梵高拿着画笔与速写本">
 </p>
 
-**画里的人**　梵高的草帽和胡子来自 1887 年的自画像。给他添了画笔和一本速写本。
+[更多用法与文件检查](docs/recipes.md) · [示例来源与使用说明](USAGE.md)
 
-<p align="center">
-  <img src="examples/vincent.png" width="350" alt="戴草帽的梵高拿着画笔与速写本，AI 彩铅演绎">
-</p>
-
-[更多可复制的说法与检查方法](docs/recipes.md) · [示例来源与使用说明](USAGE.md)
-
-Kuri 和湖边的朋友都是 AI 虚构人物。请使用你有权使用的素材，不要把自己的照片上传到公开仓库或 Issue。图像由你所用的绘图服务处理。可选检查脚本只在本地读取文件。
+示例照片和原创人物为 AI 虚构。梵高造型参考大都会艺术博物馆公开的 1887 年自画像。请使用你有权提供的素材。图像由当前绘图服务处理，可选的文件检查脚本只在本地运行。
